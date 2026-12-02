@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latency-arb-infra"
+version = "0.1.0"
+description = "Starter codebase for an independently owned latency-arbitrage infrastructure (Phase 2)."
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools]
+packages = [
+    "latarb",
+    "latarb.feed",
+    "latarb.latency",
+    "latarb.detection",
+    "latarb.monitoring",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
