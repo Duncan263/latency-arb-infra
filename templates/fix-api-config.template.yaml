@@ -1,0 +1,36 @@
+# FIX API session configuration template — LATENCY-ARB-INFRA
+#
+# Rules:
+#   1. Replace every <PLACEHOLDER> before use.
+#   2. Fill real values locally, from the secret vault. NEVER commit a filled-in copy.
+#   3. Validate on demo credentials first (see templates/vps-provisioning-checklist.md).
+
+session:
+  hub: <LD4|NY4|TY3>              # must match the hub where the broker server sits
+  environment: <demo|live>        # always demo for first logon test
+  begin_string: FIX.4.4
+  sender_comp_id: <OUR_SENDER_ID>
+  target_comp_id: <BROKER_TARGET_ID>
+  host: <BROKER_FIX_HOST>         # broker's FIX endpoint in the SAME data center
+  port: <BROKER_FIX_PORT>
+  heartbeat_interval_sec: 30
+  reconnect_interval_sec: 5
+  logon_timeout_sec: 10
+  reset_on_logon: true
+  encrypt_method: <PER_BROKER_SPEC>
+
+credentials:
+  username: <FROM_BROKER>         # real value only in local secret vault
+  password: <FROM_BROKER>         # real value only in local secret vault
+
+risk_guards:
+  max_order_rate_per_sec: <N>     # e.g. 5
+  max_open_positions: <N>
+  max_lot_per_order: <N>          # start at minimum lot size
+  daily_loss_limit_pct: <N>       # hard stop for the session
+  kill_switch_on_disconnect: true # stop trading when feed or FIX link drops
+
+logging:
+  dir: logs/fix                   # gitignored; mirrored off the VPS
+  level: info
+  timestamps: utc-micros          # microsecond timestamps for latency measurement

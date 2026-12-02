@@ -1,0 +1,8 @@
+# Local secrets and runtime artifacts — never commit
+secrets/
+*.local.yaml
+*.local.yml
+*.env
+.env.*
+logs/
+*.log
